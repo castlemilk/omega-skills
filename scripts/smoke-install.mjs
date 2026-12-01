@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = process.argv[2] ?? root;
 const installer = 'skills@1.7.4';
-const skillNames = ['beneb-logo', 'discover-ai-business-opportunities', 'futurist-research'];
+const skillNames = ['beneb-logo', 'discover-ai-business-opportunities', 'futurist-research', 'deslop'];
 const npmCli = process.env.npm_execpath;
 assert(npmCli, 'Run this smoke test with npm run test:install');
 const project = await mkdtemp(join(tmpdir(), 'omega-skills-install-'));
@@ -69,6 +69,12 @@ try {
       console.log(`PASS: ${agent} ${skillName} installation contains all ${Object.keys(expected).length} unchanged skill files`);
     }
   }
+  const helpers = spawnSync(process.execPath, ['--test', join(root, 'tests', 'deslop.test.mjs')], {
+    cwd: project, encoding: 'utf8',
+    env: { ...process.env, DESLOP_TEST_SKILL_DIR: join(project, '.agents', 'skills', 'deslop') },
+  });
+  assert.equal(helpers.status, 0, helpers.stderr + helpers.stdout);
+  console.log('PASS: installed deslop generates a prompt and screenshot gallery in a separate project.');
   console.log('PASS: isolated project installation; no global skill installation requested.');
 } finally {
   await rm(project, { recursive: true, force: true });

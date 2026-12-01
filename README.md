@@ -7,6 +7,18 @@ Portable agent skills:
 
 - **[futurist-research](skills/futurist-research/SKILL.md):** physics-constrained possibility exploration, competing futures, value capture and reflective forecasting.
 
+- **[deslop](skills/deslop/SKILL.md)** runs a UI critique, fixes confirmed defects and retests the same flow with before-and-after screenshots.
+
+## Install deslop
+
+```sh
+npx skills add castlemilk/omega-skills --skill deslop
+```
+
+Invoke the macro in Codex with `$deslop review the checkout flow` or in Claude Code with `/deslop review the checkout flow`. With no target it reviews the UI affected by the working diff. The package includes the review instructions, image prompt builder and screenshot gallery generator. For full coverage, install the six [review skills](skills/deslop/references/setup.md) and use a host with browser and image generation tools.
+
+An unrelated public skill for removing AI patterns from prose also uses the name `deslop`. If it is already installed, keep this one project-scoped rather than adding `-g`; invoking it should open **Deslop UI review**.
+
 ## Install futurist-research
 
 Explore what new technologies make possible before narrowing to a product. Distinguish physical limits from engineering, economic and institutional constraints; combine multiple evidence signals; test who captures value when competitors have the same capabilities.
@@ -27,7 +39,7 @@ The skill includes a [possibility method](skills/futurist-research/references/me
 
 Live research and durable private storage are host capabilities, not provided by this bundle. Keep forecast ledgers and discussion feedback outside the public repository and installed skill directory. Installation does not retrain a model, create a schedule or install the skill on other machines. The existing `discover-ai-business-opportunities` skill remains a separate, optional downstream workflow for evaluating current buyers and ventures.
 
-The installer requirements and agent/global options below apply to all three skills. Run `npm run test:futurist` for this bundle's structural checks. Behavioral regression cases require separate review; they are not executed by that command.
+The installer requirements and agent/global options below apply to all four skills. Run `npm run test:futurist` for this bundle's structural checks. Behavioral regression cases require separate review; they are not executed by that command.
 
 ## Install discover-ai-business-opportunities
 
@@ -43,7 +55,7 @@ The host needs web search/read access for current research and durable private s
 
 The bundle preserves 67 historical public-source research records, including exclusions and limitations. It does not include personal conversation links, user feedback, a runtime ledger or credentials. Keep those outside this repository and outside the installed skill. Installing it grants no authority to contact customers, spend money, build or deploy products.
 
-Review [SKILL.md](skills/discover-ai-business-opportunities/SKILL.md), [evidence criteria](skills/discover-ai-business-opportunities/references/evaluation.md) and [continuity guidance](skills/discover-ai-business-opportunities/references/continuity.md). The installer requirements and agent/global options below apply to all three skills.
+Review [SKILL.md](skills/discover-ai-business-opportunities/SKILL.md), [evidence criteria](skills/discover-ai-business-opportunities/references/evaluation.md) and [continuity guidance](skills/discover-ai-business-opportunities/references/continuity.md). The installer requirements and agent/global options below apply to all four skills.
 
 ## Install beneb-logo
 
@@ -149,7 +161,7 @@ npm test
 npm run test:install
 ```
 
-`npm test` validates all three portable bundles and exercises logo curation state transitions, frozen revisions, feedback retries, undo and state protection. Futurist tests check discovery metadata, internal references, privacy guards and record contracts; they do not measure forecasting accuracy. Opportunity payload tests also check source-row integrity and reject private identifiers, credential-like material, machine paths and accidentally bundled runtime state. `npm run test:install` uses `skills@1.7.4` to discover and install all three skills into an isolated temporary project for Codex and Claude Code, then compares the installed files byte-for-byte with the source. It does not install globally. The smoke test requires network access on its first run.
+`npm test` validates all four portable bundles and exercises logo curation state transitions, frozen revisions, feedback retries, undo and state protection. Futurist tests check discovery metadata, internal references, privacy guards and record contracts; they do not measure forecasting accuracy. Opportunity payload tests also check source-row integrity and reject private identifiers, credential-like material, machine paths and accidentally bundled runtime state. `npm run test:install` uses `skills@1.7.4` to discover and install all four skills into an isolated temporary project for Codex and Claude Code, then compares the installed files byte-for-byte with the source. It does not install globally. The smoke test requires network access on its first run.
 
 To test a remote source after publishing:
 
