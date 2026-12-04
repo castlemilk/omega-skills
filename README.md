@@ -15,7 +15,9 @@ Portable agent skills:
 npx skills add castlemilk/omega-skills --skill deslop
 ```
 
-Invoke the macro in Codex with `$deslop review the checkout flow` or in Claude Code with `/deslop review the checkout flow`. With no target it reviews the UI affected by the working diff. The package includes the review instructions, image prompt builder and screenshot gallery generator. For full coverage, install the six [review skills](skills/deslop/references/setup.md) and use a host with browser and image generation tools.
+Invoke the macro in Codex with `$deslop review the checkout flow` or in Claude Code with `/deslop review the checkout flow`. With no target it reviews the UI affected by the working diff. The package includes the review instructions, image prompt builder and screenshot gallery generator. Full coverage uses six trusted, locally available review guides and a host with browser and image generation tools. Use controlled fixtures for visual review. See the [setup guide](skills/deslop/references/setup.md).
+
+Each review opens a local HTML summary with side-by-side screenshots, full-size links and any generated creative directions. The gallery and its assets are under `.deslop-reviews/<run>/`.
 
 An unrelated public skill for removing AI patterns from prose also uses the name `deslop`. If it is already installed, keep this one project-scoped rather than adding `-g`; invoking it should open **Deslop UI review**.
 

@@ -106,13 +106,12 @@ test('publication contains no known private identifiers or host-specific details
   assert.throws(() => assertNoPrivatePayload('Read the Planck DESIGN.md'));
 });
 
-test('the six review lenses agree across the instructions, prompt builder and setup guide', () => {
+test('the six review lenses agree across the instructions and prompt builder', () => {
   const table = main.slice(main.indexOf('| Skill | Evidence to inspect |'), main.indexOf('Resolve conflicts'));
   const listed = [...table.matchAll(/^\| `([a-z0-9-]+)` \|/gm)].map(m => m[1]);
   const builder = contents.get('scripts/image-prompt.mjs').match(/^const skills = \[([^\]]*)\];/m)?.[1].split(', ').map(name => name.replaceAll("'", ''));
-  const setup = [...contents.get('references/setup.md').matchAll(/--skill (.+)$/gm)].flatMap(m => m[1].trim().split(/\s+/));
   assert.equal(listed.length, 6, 'The instructions must tabulate every lens');
-  for (const names of [listed, builder, setup]) assert.deepEqual([...names].sort(), [...lenses].sort());
+  for (const names of [listed, builder]) assert.deepEqual([...names].sort(), [...lenses].sort());
 });
 
 test('repository test and installer entry points include the skill', async () => {
@@ -167,14 +166,25 @@ test('build prompts against the target project and pair its screenshot evidence'
   await mkdir(join(project, 'review', 'directions'), { recursive: true });
   await writeFile(join(project, 'review', 'directions', 'selected-rows.png'), png());
   await writeFile(join(project, 'review', 'directions', 'notes.md'), '# Notes\n');
+  await writeFile(join(project, 'review', 'review.json'), JSON.stringify({
+    summary: 'Fixed 3 of 4 findings.\nThe <checkout> flow passes.',
+    comparisons: { 'checkout mobile.png': 'Moved the total above the actions.' },
+  }));
   const gallery = run('gallery.mjs', 'review').trim();
   assert.equal(await realpath(gallery), await realpath(join(project, 'review', 'index.html')));
   const html = await readFile(gallery, 'utf8');
   for (const stage of ['before', 'after']) assert.ok(html.includes('src="' + stage + '/checkout%20mobile.png"'));
   assert.ok(html.includes('src="before/checkout%20desktop.png"'));
   assert.equal(html.match(/Screenshot unavailable/g)?.length, 1, 'Only the missing after capture is flagged');
+  assert.ok(html.includes('Fixed 3 of 4 findings.\nThe &lt;checkout&gt; flow passes.'));
+  assert.ok(html.includes('href="#comparison-2"') && html.includes('id="comparison-2"'));
+  assert.match(html.split('id="comparison-2"')[1], /Moved the total above the actions/);
   for (const text of ['Creative directions', 'Selected · rows', 'src="directions/selected-rows.png"', 'directions/notes.md']) {
     assert(html.includes(text), `The gallery must include: ${text}`);
   }
+  const summaryOnly = join(project, 'blocked');
+  await mkdir(summaryOnly);
+  await writeFile(join(project, 'blocked', 'review.json'), '{"summary":"Browser capture blocked."}');
+  assert.match(await readFile(run('gallery.mjs', 'blocked').trim(), 'utf8'), /Browser capture blocked/);
   assert.throws(() => run('gallery.mjs', 'missing'), /No screenshots or creative directions found/);
 });
